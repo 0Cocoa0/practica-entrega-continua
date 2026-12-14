@@ -45,7 +45,7 @@ def hola_mundo():
 <body>
     <div class="card">
         <h1>¡Hola Mundo!</h1>
-        <p>Aplicación web en Python (Flask) ejecutándose en Docker.</p>
+        <p>Aplicación web en Python (Flask) desplegada automáticamente con GitHub Actions, Docker Hub y Render.</p>
     </div>
 </body>
 </html>"""

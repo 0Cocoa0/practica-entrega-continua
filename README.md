@@ -1,17 +1,25 @@
-# Práctica Entrega Continua - Hola Mundo (Python + Docker)
+# Práctica Final DevOps — CI/CD con GitHub Actions, Docker Hub y Render
 
-Aplicación web "Hola Mundo" creada con Python y Flask, empaquetada en un contenedor Docker.
+Aplicación web **"Hola Mundo"** en Python (Flask) con pruebas unitarias, empaquetada en Docker y desplegada automáticamente a producción en Render.com mediante GitHub Actions.
 
-## Comandos
+## Enlaces del proyecto
+- **Imagen en Docker Hub:** https://hub.docker.com/r/cockoak/hola-mundo-py
+- **Aplicación en producción (Render):** https://hola-mundo-py.onrender.com
 
+## Pipeline CI/CD (`.github/workflows/ci-cd.yml`)
+Al hacer `push` a `main`, GitHub Actions ejecuta automáticamente:
+1. **Instalación de dependencias** (`pip install -r requirements.txt`).
+2. **Pruebas unitarias** (`pytest -v` sobre `tests/test_app.py`).
+3. **Build y push a Docker Hub** (`cockoak/hola-mundo-py:latest` y tag del commit).
+4. **Despliegue automático en producción** en Render.com vía API.
+
+## Uso local
 ```bash
-# Construir la imagen
-docker build -t <tu-usuario>/hola-mundo-py:latest .
+# Instalar dependencias y correr pruebas unitarias
+pip install -r requirements.txt
+pytest -v
 
-# Ejecutar el contenedor localmente
-docker run -d -p 5000:5000 --name hola-mundo-py <tu-usuario>/hola-mundo-py:latest
-
-# Subir la imagen a Docker Hub
-docker login
-docker push <tu-usuario>/hola-mundo-py:latest
+# Construir y ejecutar en Docker
+docker build -t cockoak/hola-mundo-py:latest .
+docker run -d -p 5000:5000 cockoak/hola-mundo-py:latest
 ```
